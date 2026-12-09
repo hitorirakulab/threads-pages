@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>許可できました｜Threads投稿ツール</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; line-height: 1.8; max-width: 720px; margin: 0 auto; padding: 24px 16px; color: #3B3A36; background: #FBF6EE; }
+  .box { background: #fff; border: 2px solid #A3B59B; border-radius: 12px; padding: 16px; word-break: break-all; }
+  button { margin-top: 12px; padding: 10px 18px; border: 0; border-radius: 8px; background: #6FAE8E; color: #fff; font-size: 1rem; }
+</style>
+</head>
+<body>
+<h1>許可できました</h1>
+<p id="msg">このページのアドレス（URL）を全部コピーして、PowerShellの画面に貼り付けてください。</p>
+<div class="box" id="url"></div>
+<button id="copy" type="button">アドレスをコピー</button>
+<p>このページは、何も保存・送信しません。</p>
+<script>
+  var u = location.href;
+  document.getElementById('url').textContent = u;
+  if (u.indexOf('code=') < 0) { document.getElementById('msg').textContent = 'アドレスに code がありません。もう一度、最初からやり直してください。'; }
+  document.getElementById('copy').addEventListener('click', function () {
+    navigator.clipboard.writeText(u).then(function () { document.getElementById('copy').textContent = 'コピーしました'; });
+  });
+</script>
+</body>
+</html>
